@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konseling Kita - Layanan Psikologi Profesional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(240, 249, 255, 0.9), rgba(240, 249, 255, 0.9)), url('https://placehold.co/1200x800/E0F2FE/3B82F6?text=Gambar+Abstrak+Menenangkan');
+            background-size: cover;
+            background-position: center;
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .modal-backdrop {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .modal-content {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-gray-800">
+
+    <!-- Header / Navbar -->
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-sky-700">Konseling Kita</a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#layanan" class="text-gray-600 hover:text-sky-700 transition">Layanan</a>
+                <a href="#tentang" class="text-gray-600 hover:text-sky-700 transition">Tentang Kami</a>
+                <a href="#testimoni" class="text-gray-600 hover:text-sky-700 transition">Testimoni</a>
+                <a href="#kontak" class="text-gray-600 hover:text-sky-700 transition">Kontak</a>
+                <span id="welcome-message" class="hidden text-sky-700 font-medium"></span>
+            </div>
+            <!-- Auth buttons container -->
+            <div id="auth-buttons" class="hidden md:flex items-center space-x-2">
+                 <button id="login-button" class="bg-sky-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-sky-700 cta-button">
+                    Masuk
+                </button>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#layanan" class="block py-2 text-gray-600 hover:text-sky-700">Layanan</a>
+            <a href="#tentang" class="block py-2 text-gray-600 hover:text-sky-700">Tentang Kami</a>
+            <a href="#testimoni" class="block py-2 text-gray-600 hover:text-sky-700">Testimoni</a>
+            <a href="#kontak" class="block py-2 text-gray-600 hover:text-sky-700">Kontak</a>
+            <div id="mobile-auth-buttons" class="mt-4">
+                 <button id="mobile-login-button" class="w-full bg-sky-600 text-white text-center px-5 py-2 rounded-full font-semibold hover:bg-sky-700 cta-button">
+                    Masuk
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container mx-auto px-6 py-24 md:py-32 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-sky-800 mb-4 leading-tight">Temukan Ketenangan dan Dukungan di Sini</h1>
+                <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+                    Anda tidak sendirian. Bersama psikolog profesional kami, mari jelajahi jalan menuju kesehatan mental yang lebih baik.
+                </p>
+                <a href="#layanan" class="bg-sky-600 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-sky-700 cta-button inline-block">
+                    Mulai Perjalanan Anda
+                </a>
+            </div>
+        </section>
+
+        <!-- Admin Panel Section (Hidden by default) -->
+        <section id="admin-panel" class="hidden py-20 bg-sky-100">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-sky-800">Dasbor Admin</h2>
+                    <p class="text-gray-600 mt-2">Selamat datang, Admin. Kelola aplikasi dari sini.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="font-bold text-xl text-sky-700 mb-2">Manajemen Janji Temu</h3>
+                        <p class="text-gray-600">Lihat dan kelola semua janji temu yang dijadwalkan oleh pengguna.</p>
+                        <button class="mt-4 bg-sky-600 text-white px-4 py-2 rounded-lg hover:bg-sky-700">Lihat Jadwal</button>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <h3 class="font-bold text-xl text-sky-700 mb-2">Manajemen Pengguna</h3>
+                        <p class="text-gray-600">Lihat daftar pengguna terdaftar dan data mereka.</p>
+                        <button class="mt-4 bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700">Lihat Pengguna</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Layanan Kami Section -->
+        <section id="layanan" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-sky-800">Layanan Profesional Kami</h2>
+                    <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Kami menyediakan berbagai layanan konseling yang disesuaikan dengan kebutuhan unik setiap individu.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Card 1: Konseling Individu -->
+                    <div class="bg-slate-50 p-8 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <h3 class="text-xl font-bold text-sky-700 mb-3">Konseling Individu</h3>
+                        <p class="text-gray-600">Sesi personal untuk mengatasi tantangan pribadi seperti kecemasan, stres, depresi, dan pengembangan diri.</p>
+                    </div>
+                    <!-- Card 2: Konseling Pasangan -->
+                    <div class="bg-slate-50 p-8 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <h3 class="text-xl font-bold text-sky-700 mb-3">Konseling Pasangan</h3>
+                        <p class="text-gray-600">Membantu pasangan membangun komunikasi yang lebih sehat dan menyelesaikan konflik dalam hubungan.</p>
+                    </div>
+                    <!-- Card 3: Konseling Keluarga -->
+                    <div class="bg-slate-50 p-8 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <h3 class="text-xl font-bold text-sky-700 mb-3">Konseling Keluarga</h3>
+                        <p class="text-gray-600">Memfasilitasi dinamika keluarga yang lebih harmonis dan mendukung pertumbuhan setiap anggota keluarga.</p>
+                    </div>
+                    <!-- Card 4: Konseling Karir -->
+                    <div class="bg-slate-50 p-8 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                        <h3 class="text-xl font-bold text-sky-700 mb-3">Konseling Karir</h3>
+                        <p class="text-gray-600">Bimbingan untuk menemukan jalur karir yang memuaskan, mengelola stres kerja, dan mencapai keseimbangan hidup.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tentang Kami Section -->
+        <section id="tentang" class="py-20 bg-sky-50">
+            <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://placehold.co/600x400/BFDBFE/1E40AF?text=Tim+Konseling+Kita" alt="Tim Konseling Kita" class="rounded-2xl shadow-lg w-full">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-sky-800 mb-4">Misi Kami di Konseling Kita</h2>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Di Konseling Kita, kami percaya bahwa setiap orang berhak merasa didengar, dipahami, dan didukung. Misi kami adalah menyediakan ruang yang aman dan rahasia bagi Anda untuk bertumbuh, menyembuhkan luka, dan menemukan kekuatan dalam diri.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        Tim kami terdiri dari psikolog berlisensi dan berpengalaman yang berkomitmen untuk memberikan pendampingan terbaik dengan pendekatan yang empatik dan profesional.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimoni Section -->
+        <section id="testimoni" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-sky-800">Apa Kata Klien Kami</h2>
+                    <p class="text-gray-600 mt-2">Kisah mereka adalah bukti nyata dari perubahan positif.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200">
+                        <p class="text-gray-600 mb-4 italic">"Sesi konseling di sini benar-benar mengubah cara pandang saya. Saya merasa lebih ringan dan punya arah yang lebih jelas. Terima kasih!"</p>
+                        <p class="font-bold text-sky-700">- A. Setiawan</p>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200">
+                        <p class="text-gray-600 mb-4 italic">"Awalnya ragu untuk konseling, tapi psikolognya sangat ramah dan membuat saya nyaman. Hubungan saya dengan pasangan membaik."</p>
+                        <p class="font-bold text-sky-700">- R. Indah</p>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200">
+                        <p class="text-gray-600 mb-4 italic">"Sangat profesional dan membantu saya melewati masa sulit dalam karir. Saya mendapatkan kepercayaan diri saya kembali."</p>
+                        <p class="font-bold text-sky-700">- B. Cahyono</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal-backdrop fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden">
+        <div class="modal-content bg-white w-full max-w-md p-8 rounded-2xl shadow-xl transform scale-95">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-sky-800">Selamat Datang Kembali</h2>
+                <button id="close-modal-button" class="text-gray-500 hover:text-gray-800">&times;</button>
+            </div>
+            <form id="login-form">
+                <div class="mb-4">
+                    <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                    <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-sky-500 focus:border-sky-500" placeholder="contoh@email.com" required>
+                </div>
+                <div class="mb-6">
+                    <label for="password" class="block text-gray-700 font-medium mb-2">Kata Sandi</label>
+                    <input type="password" id="password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-sky-500 focus:border-sky-500" placeholder="********" required>
+                </div>
+                <p id="error-message" class="text-red-500 text-sm mb-4 hidden"></p>
+                <button type="submit" class="w-full bg-sky-600 text-white py-3 rounded-lg font-bold hover:bg-sky-700 cta-button">Masuk</button>
+            </form>
+             <p class="text-xs text-gray-500 mt-4 text-center">
+                Gunakan: <b>admin@email.com</b> / <b>admin123</b> untuk Admin, atau <b>user@email.com</b> / <b>user123</b> untuk User.
+            </p>
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+    <footer id="kontak" class="bg-sky-800 text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                <div>
+                    <h3 class="text-2xl font-bold mb-2">Konseling Kita</h3>
+                    <p class="text-sky-200">Ruang Aman Anda untuk Bertumbuh.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-3">Kontak & Informasi</h4>
+                    <p class="text-sky-200">Email: <a href="mailto:info@konselingkita.id" class="hover:underline">info@konselingkita.id</a></p>
+                    <p class="text-sky-200">Telepon: <a href="tel:+6281234567890" class="hover:underline">+62 812-3456-7890</a></p>
+                    <p class="text-sky-200">Jl. Ketenangan No. 12, Jakarta</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-3">Siap Memulai?</h4>
+                    <p class="text-sky-200 mb-4">Jadwalkan sesi pertama Anda dan ambil langkah menuju kehidupan yang lebih baik.</p>
+                    <a href="#" class="bg-white text-sky-700 px-6 py-2 rounded-full font-bold hover:bg-sky-100 cta-button inline-block">
+                        Hubungi Kami
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-sky-700 mt-10 pt-6 text-center text-sky-200 text-sm">
+                <p>&copy; 2025 Konseling Kita. Semua Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Mobile Menu Toggle ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // --- Login Modal Elements and Logic ---
+        const loginModal = document.getElementById('login-modal');
+        const loginButton = document.getElementById('login-button');
+        const mobileLoginButton = document.getElementById('mobile-login-button');
+        const closeModalButton = document.getElementById('close-modal-button');
+        const loginForm = document.getElementById('login-form');
+        const errorMessage = document.getElementById('error-message');
+        const welcomeMessage = document.getElementById('welcome-message');
+        const authButtons = document.getElementById('auth-buttons');
+        const mobileAuthButtons = document.getElementById('mobile-auth-buttons');
+        const adminPanel = document.getElementById('admin-panel');
+
+        const showModal = () => {
+            loginModal.classList.remove('hidden');
+            setTimeout(() => {
+                 loginModal.classList.remove('opacity-0');
+                 loginModal.querySelector('.modal-content').classList.remove('scale-95');
+            }, 10);
+        };
+
+        const hideModal = () => {
+             loginModal.classList.add('opacity-0');
+             loginModal.querySelector('.modal-content').classList.add('scale-95');
+             setTimeout(() => {
+                loginModal.classList.add('hidden');
+             }, 300);
+        };
+        
+        loginButton.addEventListener('click', showModal);
+        mobileLoginButton.addEventListener('click', () => {
+             mobileMenu.classList.add('hidden');
+             showModal();
+        });
+        closeModalButton.addEventListener('click', hideModal);
+        loginModal.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                hideModal();
+            }
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // --- SIMULATED AUTHENTICATION ---
+            if (email === 'admin@email.com' && password === 'admin123') {
+                login('admin', 'Admin');
+            } else if (email === 'user@email.com' && password === 'user123') {
+                login('user', 'User');
+            } else {
+                errorMessage.textContent = 'Email atau kata sandi salah.';
+                errorMessage.classList.remove('hidden');
+            }
+        });
+
+        const login = (role, name) => {
+            localStorage.setItem('userRole', role);
+            localStorage.setItem('userName', name);
+            updateUI();
+            hideModal();
+            loginForm.reset();
+            errorMessage.classList.add('hidden');
+        };
+
+        const logout = () => {
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('userName');
+            updateUI();
+        };
+
+        const updateUI = () => {
+            const userRole = localStorage.getItem('userRole');
+            const userName = localStorage.getItem('userName');
+
+            // Reset UI
+            authButtons.innerHTML = '';
+            mobileAuthButtons.innerHTML = '';
+            welcomeMessage.classList.add('hidden');
+            adminPanel.classList.add('hidden');
+
+            if (userRole) {
+                // Logged In State
+                welcomeMessage.textContent = `Selamat datang, ${userName}!`;
+                welcomeMessage.classList.remove('hidden');
+
+                const createAppointmentButton = `<button class="bg-sky-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-sky-700 cta-button">Jadwalkan Sesi</button>`;
+                const logoutButton = `<button id="logout-button" class="bg-red-500 text-white px-5 py-2 rounded-full font-semibold hover:bg-red-600 cta-button">Keluar</button>`;
+                
+                const mobileCreateAppointmentButton = `<button class="w-full bg-sky-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-sky-700 cta-button">Jadwalkan Sesi</button>`;
+                const mobileLogoutButton = `<button id="mobile-logout-button" class="w-full mt-2 bg-red-500 text-white px-5 py-2 rounded-full font-semibold hover:bg-red-600 cta-button">Keluar</button>`;
+
+                if (userRole === 'admin') {
+                    adminPanel.classList.remove('hidden');
+                }
+                
+                authButtons.innerHTML = createAppointmentButton + logoutButton;
+                mobileAuthButtons.innerHTML = mobileCreateAppointmentButton + mobileLogoutButton;
+
+                document.getElementById('logout-button').addEventListener('click', logout);
+                document.getElementById('mobile-logout-button').addEventListener('click', logout);
+
+            } else {
+                // Logged Out State
+                const loginBtnHTML = `<button id="login-button" class="bg-sky-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-sky-700 cta-button">Masuk</button>`;
+                authButtons.innerHTML = loginBtnHTML;
+                document.getElementById('login-button').addEventListener('click', showModal);
+
+                const mobileLoginBtnHTML = `<button id="mobile-login-button" class="w-full bg-sky-600 text-white text-center px-5 py-2 rounded-full font-semibold hover:bg-sky-700 cta-button">Masuk</button>`;
+                mobileAuthButtons.innerHTML = mobileLoginBtnHTML;
+                 document.getElementById('mobile-login-button').addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    showModal();
+                });
+            }
+        };
+
+        // Initial check on page load
+        document.addEventListener('DOMContentLoaded', updateUI);
+    </script>
+
+</body>
+</html>
+
